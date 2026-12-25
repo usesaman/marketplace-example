@@ -1,31 +1,31 @@
-# work marketplace example
+# saman marketplace example
 
-A complete **repository of apps for work**. Copy it, replace the apps, publish it, and add its URL under
-**Marketplace → Repositories** in work. No server is needed: the repository is static files.
+A complete **repository of apps for saman**. Copy it, replace the apps, publish it, and add its URL under
+**Marketplace → Repositories** in saman. No server is needed: the repository is static files.
 
-The format is defined in [work-extension-sdk](../work-extension-sdk) (manifest, repository index, package, signing).
+The format is defined in [extension-sdk](../extension-sdk) (manifest, repository index, package, signing).
 
 ```
 repository.config.json    who you are and your public signing key (you edit this)
 apps/<name>/              one folder per app: manifest.json, icon, ui/, wasm/ ...
-releases/                 built packages (.workext), written by the build
-repository.json          the index work reads, written by the build, never edited by hand
+releases/                 built packages (.samanext), written by the build
+repository.json          the index saman reads, written by the build, never edited by hand
 scripts/build.mjs        pack, hash, sign, write repository.json
 scripts/verify.mjs       check the result the way an instance does
 .github/workflows/       builds on every tag and publishes with GitHub Pages
 ```
 
 Three apps are included: `hello-panel` (a `ui` app with an issue panel, no server), `ui-kit` (a page with every
-component of the SDK's UI kit) and `issue-echo` (an `http` app). The two with pages look like work because they
-ship the kit: `npm run sync-ui` copies it from `work-extension-sdk` into each app's `ui/` folder.
+component of the SDK's UI kit) and `issue-echo` (an `http` app). The two with pages look like saman because they
+ship the kit: `npm run sync-ui` copies it from `extension-sdk` into each app's `ui/` folder.
 
 The demo key has been rotated once: the first releases are signed with the retired key, the newer ones with
 `example-2026-12`. Both stay in `repository.config.json`, which is how a rotation looks.
 
 ## Make your own repository
 
-1. **Copy this folder** into a new Git repository (also copy or check out `work-extension-sdk` next to it, or set
-   `WORK_EXT_SCHEMAS` to its `schemas/` folder).
+1. **Copy this folder** into a new Git repository (also copy or check out `extension-sdk` next to it, or set
+   `SAMAN_EXT_SCHEMAS` to its `schemas/` folder).
 2. **Create a signing key** and keep the private half secret:
 
    ```sh
@@ -43,13 +43,13 @@ The demo key has been rotated once: the first releases are signed with the retir
    your key: `rm -rf repository.json releases`. (Do this before your first real release; a published version is
    never rebuilt, so later it would mean a new version number.)
    On macOS the system `openssl` may lack Ed25519; use Homebrew's, or Node: `crypto.generateKeyPairSync('ed25519')`.
-3. **Add your app** as `apps/<name>/` with a `manifest.json` ([manifest reference](../work-extension-sdk/docs/manifest.md)).
+3. **Add your app** as `apps/<name>/` with a `manifest.json` ([manifest reference](../extension-sdk/docs/manifest.md)).
    Pick an `id` you own, such as `com.yourname.tracker`. It can never change.
 4. **Build and check**:
 
    ```sh
    npm install
-   WORK_EXT_SIGNING_KEY_FILE=./my-repo-key.pem npm run build
+   SAMAN_EXT_SIGNING_KEY_FILE=./my-repo-key.pem npm run build
    npm run verify
    ```
 
@@ -59,7 +59,7 @@ The demo key has been rotated once: the first releases are signed with the retir
    commit `repository.json`, `releases/` and `apps/`, enable GitHub Pages with source "GitHub Actions", then push a
    tag (`git tag v1 && git push --tags`). The workflow only **verifies** what you committed and publishes it; the
    signing key stays on your machine and never reaches CI.
-6. **Add it in work**: Marketplace → Repositories → Add → the URL of `repository.json`. work shows your key's
+6. **Add it in saman**: Marketplace → Repositories → Add → the URL of `repository.json`. saman shows your key's
    fingerprint; tell your users the same fingerprint somewhere else (your README, your site) so they can compare it.
 
 ## Adding or updating an app

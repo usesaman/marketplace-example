@@ -1,5 +1,5 @@
 {
-  "$schema": "https://eversit.github.io/work-extension-sdk/schemas/repository.schema.json",
+  "$schema": "https://usesaman.github.io/extension-sdk/schemas/repository.schema.json",
   "schemaVersion": 1,
   "id": "example",
   "name": "Example repository",

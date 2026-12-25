@@ -1,7 +1,7 @@
-// bridge.js, work-ui.js and work-ui.css come from work-extension-sdk (npm run sync-ui); see its docs/ui.md.
+// bridge.js, saman-ui.js and saman-ui.css come from extension-sdk (npm run sync-ui); see its docs/ui.md.
 // This file is a separate script because the page's policy allows scripts from the package only, never inline ones.
 import { connect } from './bridge.js';
-import * as ui from './work-ui.js';
+import * as ui from './saman-ui.js';
 
 const TEXTS = {
   en: { hello: 'Hello', from: 'from', label: 'Your greeting', save: 'Save', saved: 'Saved' },

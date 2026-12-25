@@ -1,5 +1,5 @@
 {
-  "$schema": "https://eversit.github.io/work-extension-sdk/schemas/manifest.schema.json",
+  "$schema": "https://usesaman.github.io/extension-sdk/schemas/manifest.schema.json",
   "schemaVersion": 1,
   "id": "com.example.issue-echo",
   "name": "Issue echo",
@@ -9,7 +9,7 @@
   "license": "MIT",
   "icon": "icon.svg",
   "categories": ["integration"],
-  "compatibility": { "work": ">=0.1.0" },
+  "compatibility": { "saman": ">=0.1.0" },
   "runtime": {
     "type": "http",
     "http": {
@@ -24,6 +24,6 @@
   ],
   "contributes": { "events": ["issue.created", "issue.updated", "issue.stage_changed"] },
   "settings": [
-    { "key": "url", "label": "Address of your server", "type": "url", "required": true, "help": "work will call this address with signed requests." }
+    { "key": "url", "label": "Address of your server", "type": "url", "required": true, "help": "saman will call this address with signed requests." }
   ]
 }

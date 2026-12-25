@@ -1,6 +1,6 @@
-// Every component of the UI kit once. See work-extension-sdk docs/ui.md.
+// Every component of the UI kit once. See extension-sdk docs/ui.md.
 import { connect } from './bridge.js';
-import * as ui from './work-ui.js';
+import * as ui from './saman-ui.js';
 
 try {
   const bridge = await connect();

@@ -1,12 +1,12 @@
-// work UI kit: the components of work for an app's page, as plain DOM. No dependencies, no build step.
-// Copy work-ui.js and work-ui.css into your package next to bridge.js. See docs/ui.md.
+// saman UI kit: the components of saman for an app's page, as plain DOM. No dependencies, no build step.
+// Copy saman-ui.js and saman-ui.css into your package next to bridge.js. See docs/ui.md.
 //
 // Every component returns an element. Text is always set as text, never as markup, so values from
-// work or from your server can be passed straight in.
+// saman or from your server can be passed straight in.
 
 // --- theme ------------------------------------------------------------------------------------
 
-/** work's own accent colours. For these the stylesheet has hand-tuned tokens, selected by `data-app`. */
+/** saman's own accent colours. For these the stylesheet has hand-tuned tokens, selected by `data-app`. */
 const PRODUCT_ACCENTS = {
   '#0c66e4': '', '#579dff': '',
   '#6e5dc6': 'home', '#9f8fef': 'home',
@@ -36,7 +36,7 @@ function luminance(rgb) {
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 }
 
-/** The tokens for an instance's own accent colour, derived as work derives them. `null` for anything but #RRGGBB. */
+/** The tokens for an instance's own accent colour, derived as saman derives them. `null` for anything but #RRGGBB. */
 export function accentVars(color) {
   const base = parseHex(color);
   if (!base) return null;
@@ -61,7 +61,7 @@ export function applyTheme({ mode, accent } = {}, doc = document) {
   root.classList.toggle('dark', dark);
   root.classList.toggle('light', !dark);
   root.setAttribute('data-theme', dark ? 'dark' : 'light');
-  // Must match work's, or the browser paints a white box behind a transparent dark frame.
+  // Must match saman's, or the browser paints a white box behind a transparent dark frame.
   root.style.colorScheme = dark ? 'dark' : 'light';
 
   for (const name of ACCENT_TOKENS) root.style.removeProperty(name);
@@ -73,7 +73,7 @@ export function applyTheme({ mode, accent } = {}, doc = document) {
   }
 }
 
-/** Keeps the frame as high as the page's content. The manifest's `height` is the most work allows. */
+/** Keeps the frame as high as the page's content. The manifest's `height` is the most saman allows. */
 export function autoResize(bridge, element = document.body) {
   let last = 0;
   const observer = new ResizeObserver(() => {

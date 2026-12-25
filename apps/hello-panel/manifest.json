@@ -1,5 +1,5 @@
 {
-  "$schema": "https://eversit.github.io/work-extension-sdk/schemas/manifest.schema.json",
+  "$schema": "https://usesaman.github.io/extension-sdk/schemas/manifest.schema.json",
   "schemaVersion": 1,
   "id": "com.example.hello-panel",
   "name": "Hello panel",
@@ -9,7 +9,7 @@
   "license": "MIT",
   "icon": "icon.svg",
   "categories": ["developer-tools"],
-  "compatibility": { "work": ">=0.1.0" },
+  "compatibility": { "saman": ">=0.1.0" },
   "runtime": { "type": "ui", "ui": {} },
   "scopes": [
     { "scope": "ui:contribute", "reason": { "en": "Adds a panel to the issue view.", "de": "Fügt der Vorgangsansicht ein Panel hinzu." } },

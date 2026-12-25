@@ -26,15 +26,15 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
         with:
-          repository: EversIT/work-extension-sdk
-          path: work-extension-sdk
+          repository: usesaman/extension-sdk
+          path: extension-sdk
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - run: npm install --no-audit --no-fund
       - name: Verify
         env:
-          WORK_EXT_SCHEMAS: ${{ github.workspace }}/work-extension-sdk/schemas
+          SAMAN_EXT_SCHEMAS: ${{ github.workspace }}/extension-sdk/schemas
         run: npm run verify
       - name: Collect the files to serve
         run: |
